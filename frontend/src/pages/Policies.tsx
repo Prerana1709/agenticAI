@@ -222,11 +222,7 @@ export const Policies = () => {
   };
 
   return (
-    <div className="relative min-h-screen bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 px-6 py-10">
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute -top-32 right-1/4 h-[430px] w-[430px] rounded-full bg-purple-500/10 blur-3xl animate-pulse"></div>
-        <div className="absolute -bottom-32 left-1/5 h-[360px] w-[360px] rounded-full bg-fuchsia-500/10 blur-3xl animate-pulse [animation-delay:1.5s]"></div>
-      </div>
+    <div className="relative min-h-screen bg-gray-50 px-6 py-10">
 
       <div className="relative z-10 mx-auto max-w-7xl space-y-10">
         <motion.div
@@ -235,14 +231,14 @@ export const Policies = () => {
           transition={{ duration: 0.5, ease: 'easeOut' }}
           className="space-y-3"
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-purple-500/20 bg-purple-500/10 px-4 py-1 text-xs font-semibold uppercase tracking-[0.3em] text-purple-200">
+          <span className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-gray-100 px-4 py-1 text-xs font-semibold uppercase tracking-[0.3em] text-gray-700">
             <Sparkles className="h-3.5 w-3.5" />
             TalentFlow Policy Hub
           </span>
-          <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-purple-400 via-violet-400 to-fuchsia-400 bg-clip-text text-transparent">
+          <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">
             Policies & Governance Framework
           </h1>
-          <p className="max-w-3xl text-base md:text-lg text-slate-300/90 leading-relaxed">
+          <p className="max-w-3xl text-base md:text-lg text-gray-600 leading-relaxed">
             Explore the complete catalogue of TalentFlow HR policies spanning hiring, conduct,
             compensation, compliance, and our modern AI-first operating ethos. Each section offers
             ready-to-reference guidelines for employees, managers, and partners.
@@ -261,28 +257,28 @@ export const Policies = () => {
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{ delay: 0.05 * index, duration: 0.45, ease: 'easeOut' }}
               >
-                <Card className="group h-full border border-slate-800/70 bg-slate-900/60 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-purple-500/40 hover:shadow-2xl hover:shadow-purple-500/10">
+                <Card className="group h-full transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
                   <button
                     type="button"
                     onClick={() => toggleSection(section.title)}
-                    className="flex w-full items-start gap-4 rounded-2xl px-5 py-6 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500/60"
+                    className="flex w-full items-start gap-4 rounded-xl px-5 py-6 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-400"
                     aria-expanded={isOpen}
                     aria-controls={`${section.title}-policies`}
                   >
-                    <div className={`flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${section.accent} text-white shadow-lg shadow-purple-500/30`}>
+                    <div className={`flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${section.accent} text-white shadow-sm`}>
                       <Icon className="h-6 w-6" />
                     </div>
                     <div className="flex-1 space-y-2">
                       <div className="flex items-start justify-between gap-3">
                         <div className="space-y-1">
-                          <h2 className="text-lg font-semibold text-white md:text-xl">
+                          <h2 className="text-lg font-semibold text-slate-800 md:text-xl">
                             {section.title}
                           </h2>
-                          <p className="text-sm text-slate-400 leading-relaxed">
+                          <p className="text-sm text-gray-600 leading-relaxed">
                             {section.description}
                           </p>
                         </div>
-                        <div className="mt-1 rounded-full border border-slate-700/60 bg-slate-800/60 p-2 text-slate-300 transition-transform duration-200 group-hover:border-purple-500/50 group-hover:text-white">
+                        <div className="mt-1 rounded-full border border-gray-200 bg-gray-100 p-2 text-gray-600 transition-transform duration-200 group-hover:border-gray-300 group-hover:text-gray-900">
                           <ChevronDown
                             className={`h-4 w-4 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
                           />
@@ -310,9 +306,9 @@ export const Policies = () => {
                                 key={policy}
                                 custom={policyIndex}
                                 variants={listItemVariants}
-                                className="group/policy relative flex items-start gap-3 rounded-xl border border-slate-800/70 bg-slate-900/60 px-4 py-3 text-sm text-slate-200/90 transition-all hover:border-purple-500/40 hover:bg-slate-900"
+                                className="group/policy relative flex items-start gap-3 rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-700 transition-all hover:border-gray-300 hover:bg-white"
                               >
-                                <span className="mt-1 inline-flex h-2.5 w-2.5 flex-shrink-0 rounded-full bg-gradient-to-r from-purple-500 via-violet-500 to-fuchsia-500 transition-all duration-200 group-hover/policy:scale-125"></span>
+                                <span className="mt-1 inline-flex h-2.5 w-2.5 flex-shrink-0 rounded-full bg-blue-600 transition-all duration-200 group-hover/policy:scale-125"></span>
                                 <span className="leading-relaxed">{policy}</span>
                               </motion.li>
                             ))}

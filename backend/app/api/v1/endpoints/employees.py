@@ -14,6 +14,189 @@ def serialize_document(doc):
         doc["_id"] = str(doc["_id"])
     return doc
 
+
+def extract_value(data: Dict[str, Any], keys):
+    if not isinstance(data, dict):
+        return None
+    for key in keys:
+        value = data.get(key)
+        if isinstance(value, str):
+            value = value.strip()
+        if value not in (None, "", []):
+            return value
+    return None
+
+
+def normalize_employee_document(doc: Dict[str, Any]) -> Dict[str, Any]:
+    """Harmonize field names so the frontend sees consistent keys"""
+    if not isinstance(doc, dict):
+        return doc
+
+    def from_nested(container: Dict[str, Any], target_key: str, keys):
+        if target_key not in doc:
+            value = extract_value(container, keys)
+            if value not in (None, "", []):
+                doc[target_key] = value
+
+    doc.setdefault(
+        "Employee_ID",
+        extract_value(
+            doc,
+            [
+                "Employee_ID",
+                "EmployeeID",
+                "employeeId",
+                "employee_id",
+                "ID",
+                "id",
+                "_id",
+            ],
+        )
+        or str(doc.get("_id", "")),
+    )
+
+    name = extract_value(doc, ["Name", "name", "FullName", "full_name"])
+    if not name:
+        first = extract_value(doc, ["FirstName", "first_name"])
+        last = extract_value(doc, ["LastName", "last_name"])
+        combined = " ".join(filter(None, [first, last])).strip()
+        if combined:
+            name = combined
+    if name:
+        doc["Name"] = name
+
+    department = extract_value(doc, ["Department", "department", "team"])
+    if department:
+        doc["Department"] = department
+
+    position = extract_value(doc, ["Position", "position", "Role", "role", "title"])
+    if position:
+        doc["Position"] = position
+
+    email = extract_value(doc, ["Email", "email", "work_email"])
+    if email:
+        doc["Email"] = email
+
+    phone = extract_value(doc, ["Phone", "phone", "mobile"])
+    if phone:
+        doc["Phone"] = phone
+
+    contact = doc.get("contact")
+    if isinstance(contact, dict):
+        from_nested(contact, "Email", ["email", "work_email"])
+        from_nested(contact, "Phone", ["phone", "mobile"])
+        from_nested(contact, "Location", ["location", "city"])
+
+    date_of_joining = extract_value(
+        doc,
+        [
+            "DateOfJoining",
+            "date_of_joining",
+            "dateOfJoining",
+            "joining_date",
+        ],
+    )
+    if date_of_joining:
+        doc["DateOfJoining"] = date_of_joining
+
+    employment_type = extract_value(
+        doc,
+        [
+            "EmploymentType",
+            "employmentType",
+            "employment_type",
+        ],
+    )
+    if employment_type:
+        doc["EmploymentType"] = employment_type
+
+    manager = extract_value(doc, ["Manager", "manager", "manager_name"])
+    if manager:
+        doc["Manager"] = manager
+
+    salary = extract_value(doc, ["Salary", "salary", "annual_salary"])
+    if salary is not None:
+        doc["Salary"] = salary
+
+    compensation = doc.get("compensation")
+    if isinstance(compensation, dict):
+        from_nested(compensation, "Salary", ["annual_salary", "salary"])
+        from_nested(compensation, "Benefits", ["benefits", "Perks"])
+        from_nested(compensation, "LeaveBalance", ["leave_balance"])
+
+    employment_overview = doc.get("employment_overview")
+    if isinstance(employment_overview, dict):
+        from_nested(
+            employment_overview,
+            "EmploymentType",
+            ["employment_type"],
+        )
+        from_nested(
+            employment_overview,
+            "DateOfJoining",
+            ["joined", "join_date"],
+        )
+        from_nested(
+            employment_overview,
+            "LastPromotionDate",
+            ["last_promotion"],
+        )
+
+    performance = doc.get("performance_insights")
+    if isinstance(performance, dict):
+        from_nested(
+            performance,
+            "LastPerformanceReviewDate",
+            ["last_review"],
+        )
+        from_nested(
+            performance,
+            "NextReviewDate",
+            ["next_review"],
+        )
+        score = extract_value(
+            performance,
+            [
+                "performance_score_arima",
+                "performance_score",
+            ],
+        )
+        if score is not None:
+            doc.setdefault("PerformanceRating", score)
+
+    experience_years = extract_value(
+        doc,
+        ["TotalWorkingYears", "experience_years", "ExperienceYears"],
+    )
+    if experience_years is not None:
+        doc["TotalWorkingYears"] = experience_years
+
+    service_tenure = extract_value(doc, ["service_tenure", "ServiceTenure"])
+    if service_tenure:
+        doc["ServiceTenure"] = service_tenure
+
+    if isinstance(doc.get("skills"), list) and "Skills" not in doc:
+        doc["Skills"] = doc["skills"]
+
+    if isinstance(doc.get("employment_history"), list):
+        doc["EmploymentHistory"] = doc["employment_history"]
+
+    onboarding_progress = extract_value(
+        doc,
+        ["onboarding_progress", "OnboardingStatus"],
+    )
+    if onboarding_progress:
+        doc["OnboardingStatus"] = onboarding_progress
+
+    current_assignment = extract_value(
+        doc,
+        ["current_assignment", "CurrentAssignment"],
+    )
+    if current_assignment:
+        doc["CurrentAssignment"] = current_assignment
+
+    return doc
+
 class EmployeeCreate(BaseModel):
     name: str = Field(..., min_length=1, description="Full name of the employee")
     department: str = Field(..., min_length=1, description="Department name")
@@ -85,7 +268,7 @@ async def get_employees(
 ):
     """Get all employees with optional filtering"""
     db = get_database()
-    collection = db["employee"]
+    collection = db["Employees"]
     
     # Build query
     query = {}
@@ -109,6 +292,7 @@ async def get_employees(
     # Serialize
     for emp in employees:
         serialize_document(emp)
+        normalize_employee_document(emp)
     
     return {
         "success": True,
@@ -125,7 +309,7 @@ async def get_employees(
 async def get_employee(employee_id: str):
     """Get single employee by ID, supporting multiple identifier formats"""
     db = get_database()
-    collection = db["employee"]
+    collection = db["Employees"]
 
     if not employee_id:
         raise HTTPException(status_code=400, detail="Employee ID is required")
@@ -151,6 +335,7 @@ async def get_employee(employee_id: str):
         raise HTTPException(status_code=404, detail="Employee not found")
 
     serialize_document(employee)
+    normalize_employee_document(employee)
     return {"success": True, "data": employee}
 
 
@@ -158,7 +343,7 @@ async def get_employee(employee_id: str):
 async def create_employee(employee: EmployeeCreate):
     """Create a new employee record"""
     db = get_database()
-    collection = db["employee"]
+    collection = db["Employees"]
 
     document = map_employee_to_document(employee)
     await ensure_unique_employee(collection, document)

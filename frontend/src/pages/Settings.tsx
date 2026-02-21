@@ -48,7 +48,7 @@ const Toggle = ({ checked, onToggle }: { checked: boolean; onToggle: () => void 
     type="button"
     onClick={onToggle}
     className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-      checked ? 'bg-purple-500' : 'bg-slate-600'
+      checked ? 'bg-blue-600' : 'bg-gray-300'
     }`}
   >
     <span
@@ -131,17 +131,17 @@ export const Settings = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-6">
+    <div className="min-h-screen bg-gray-50 p-6">
       <div className="mx-auto max-w-5xl space-y-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-2">
             <div className="flex items-center gap-3">
-              <div className="rounded-xl bg-gradient-to-br from-purple-600 to-violet-600 p-3 shadow-lg shadow-purple-500/40">
+              <div className="rounded-xl bg-gradient-to-br from-blue-600 to-blue-700 p-3 shadow-md shadow-blue-500/30">
                 <SettingsIcon className="h-6 w-6 text-white" />
               </div>
               <div>
-                <h1 className="text-3xl font-bold text-white">Workspace Settings</h1>
-                <p className="text-sm text-slate-400">
+                <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">Workspace Settings</h1>
+                <p className="text-sm text-gray-600">
                   Configure notification preferences, schedules, and personalization options.
                 </p>
               </div>
@@ -152,7 +152,6 @@ export const Settings = () => {
               type="button"
               variant="outline"
               onClick={handleReset}
-              className="border-slate-700 text-slate-200 hover:text-white"
             >
               <RotateCcw className="mr-2 h-4 w-4" />
               Reset
@@ -168,8 +167,8 @@ export const Settings = () => {
           <div
             className={`rounded-lg border px-4 py-3 text-sm ${
               statusTone === 'success'
-                ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-200'
-                : 'border-red-500/30 bg-red-500/10 text-red-200'
+                ? 'border-green-200 bg-green-50 text-green-700'
+                : 'border-red-200 bg-red-50 text-red-700'
             }`}
           >
             {statusMessage}
@@ -177,18 +176,18 @@ export const Settings = () => {
         )}
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <Card className="border border-slate-700/70 bg-slate-800/40 backdrop-blur-xl">
+          <Card>
             <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-white">
-                <Bell className="h-5 w-5 text-purple-300" />
+              <CardTitle className="flex items-center gap-2 text-slate-800">
+                <Bell className="h-5 w-5 text-gray-700" />
                 Notification Preferences
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <label className="flex items-center justify-between gap-6 rounded-lg border border-slate-700/70 bg-slate-900/40 px-4 py-3">
+              <label className="flex items-center justify-between gap-6 rounded-lg border border-gray-200 bg-white px-4 py-3">
                 <div>
-                  <p className="text-sm font-medium text-white">Email notifications</p>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-sm font-medium text-gray-900">Email notifications</p>
+                  <p className="text-xs text-gray-600">
                     Receive alerts about onboarding progress and employee milestones.
                   </p>
                 </div>
@@ -198,10 +197,10 @@ export const Settings = () => {
                 />
               </label>
 
-              <label className="flex items-center justify-between gap-6 rounded-lg border border-slate-700/70 bg-slate-900/40 px-4 py-3">
+              <label className="flex items-center justify-between gap-6 rounded-lg border border-gray-200 bg-white px-4 py-3">
                 <div>
-                  <p className="text-sm font-medium text-white">Smart alerts</p>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-sm font-medium text-gray-900">Smart alerts</p>
+                  <p className="text-xs text-gray-600">
                     Let the AI assistant flag approvals or risks that need attention.
                   </p>
                 </div>
@@ -212,7 +211,7 @@ export const Settings = () => {
               </label>
 
               <div className="space-y-2">
-                <p className="text-sm font-medium text-white">Digest frequency</p>
+                <p className="text-sm font-medium text-gray-900">Digest frequency</p>
                 <div className="grid grid-cols-3 gap-2">
                   {(['daily', 'weekly', 'monthly'] as DigestFrequency[]).map((option) => (
                     <button
@@ -221,8 +220,8 @@ export const Settings = () => {
                       onClick={() => updateSetting('weeklyDigestFrequency', option)}
                       className={`rounded-lg border px-3 py-2 text-sm capitalize transition ${
                         settings.weeklyDigestFrequency === option
-                          ? 'border-purple-500/50 bg-purple-500/10 text-purple-200'
-                          : 'border-slate-700/60 bg-slate-900/40 text-slate-300 hover:border-purple-500/30 hover:text-white'
+                          ? 'border-gray-900 bg-gray-900 text-white'
+                          : 'border-gray-200 bg-white text-gray-700 hover:border-gray-300 hover:bg-gray-50'
                       }`}
                     >
                       {option}
@@ -233,17 +232,17 @@ export const Settings = () => {
             </CardContent>
           </Card>
 
-          <Card className="border border-slate-700/70 bg-slate-800/40 backdrop-blur-xl">
+          <Card>
             <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-white">
-                <Clock className="h-5 w-5 text-purple-300" />
+              <CardTitle className="flex items-center gap-2 text-slate-800">
+                <Clock className="h-5 w-5 text-gray-700" />
                 Working Hours & Timezone
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <label className="space-y-1">
-                  <span className="text-xs uppercase tracking-wide text-slate-400">Start</span>
+                  <span className="text-xs uppercase tracking-wide text-gray-600">Start</span>
                   <Input
                     type="time"
                     value={settings.workingHoursStart}
@@ -251,7 +250,7 @@ export const Settings = () => {
                   />
                 </label>
                 <label className="space-y-1">
-                  <span className="text-xs uppercase tracking-wide text-slate-400">End</span>
+                  <span className="text-xs uppercase tracking-wide text-gray-600">End</span>
                   <Input
                     type="time"
                     value={settings.workingHoursEnd}
@@ -261,11 +260,11 @@ export const Settings = () => {
               </div>
 
               <label className="space-y-1">
-                <span className="text-xs uppercase tracking-wide text-slate-400">Timezone</span>
+                <span className="text-xs uppercase tracking-wide text-gray-600">Timezone</span>
                 <select
                   value={settings.timezone}
                   onChange={(event) => updateSetting('timezone', event.target.value)}
-                  className="flex h-10 w-full rounded-md border border-slate-700 bg-slate-800/50 px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 focus:ring-offset-slate-900"
+                  className="flex h-10 w-full rounded-md border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2 focus:ring-offset-white"
                 >
                   {TIMEZONE_OPTIONS.map((zone) => (
                     <option key={zone} value={zone}>
@@ -274,22 +273,22 @@ export const Settings = () => {
                   ))}
                 </select>
               </label>
-              <p className="rounded-lg border border-slate-700/70 bg-slate-900/30 px-3 py-2 text-xs text-slate-400">
-                Local time in selected timezone: <span className="text-slate-200">{timezoneLabel}</span>
+              <p className="rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-xs text-gray-600">
+                Local time in selected timezone: <span className="text-slate-800 font-semibold">{timezoneLabel}</span>
               </p>
             </CardContent>
           </Card>
 
-          <Card className="lg:col-span-2 border border-slate-700/70 bg-slate-800/40 backdrop-blur-xl">
+          <Card className="lg:col-span-2">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-white">
-                <Palette className="h-5 w-5 text-purple-300" />
+              <CardTitle className="flex items-center gap-2 text-slate-800">
+                <Palette className="h-5 w-5 text-gray-700" />
                 Personalization
               </CardTitle>
             </CardHeader>
             <CardContent className="grid grid-cols-1 gap-6 md:grid-cols-2">
               <div className="space-y-3">
-                <p className="text-sm font-medium text-white">Theme</p>
+                <p className="text-sm font-medium text-gray-900">Theme</p>
                 <div className="flex items-center gap-2">
                   {(['auto', 'dark', 'light'] as ThemeOption[]).map((option) => (
                     <button
@@ -298,22 +297,22 @@ export const Settings = () => {
                       onClick={() => updateSetting('theme', option)}
                       className={`flex-1 rounded-lg border px-3 py-2 text-sm capitalize transition ${
                         settings.theme === option
-                          ? 'border-purple-500/50 bg-purple-500/10 text-purple-200'
-                          : 'border-slate-700/60 bg-slate-900/30 text-slate-300 hover:border-purple-500/30 hover:text-white'
+                          ? 'border-gray-900 bg-gray-900 text-white'
+                          : 'border-gray-200 bg-white text-gray-700 hover:border-gray-300 hover:bg-gray-50'
                       }`}
                     >
                       {option}
                     </button>
                   ))}
                 </div>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-gray-600">
                   Auto mode follows the system preference or browser theme.
                 </p>
               </div>
 
               <div className="space-y-3">
                 <label className="space-y-1">
-                  <span className="text-sm font-medium text-white">Data export email</span>
+                  <span className="text-sm font-medium text-gray-900">Data export email</span>
                   <Input
                     type="email"
                     value={settings.dataExportEmail}
@@ -321,12 +320,12 @@ export const Settings = () => {
                     placeholder="reports@company.com"
                   />
                 </label>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-gray-600">
                   Automated reports and policy exports are delivered to this address.
                 </p>
               </div>
 
-              <div className="md:col-span-2 rounded-lg border border-purple-500/20 bg-purple-500/5 px-4 py-3 text-xs text-purple-100 flex items-start gap-3">
+              <div className="md:col-span-2 rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 text-xs text-gray-700 flex items-start gap-3">
                 <Shield className="h-4 w-4 flex-shrink-0 mt-0.5" />
                 <p>
                   These preferences are stored locally in your browser. Workspace admins can provision

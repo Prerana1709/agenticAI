@@ -21,13 +21,13 @@ export const Profile = () => {
   };
 
   return (
-    <div className="p-6 space-y-6 min-h-screen bg-slate-900">
+    <div className="p-6 space-y-6 min-h-screen bg-gray-50">
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
       >
-        <h1 className="text-3xl font-bold text-white mb-2">Profile</h1>
-        <p className="text-slate-400">Manage your account settings and preferences</p>
+        <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent mb-2">Profile</h1>
+        <p className="text-gray-600">Manage your account settings and preferences</p>
       </motion.div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -38,10 +38,10 @@ export const Profile = () => {
           transition={{ delay: 0.1 }}
           className="lg:col-span-1"
         >
-          <Card className="bg-slate-800/50 border-slate-700">
+          <Card>
             <CardContent className="pt-6">
               <div className="flex flex-col items-center text-center space-y-4">
-                <div className="w-24 h-24 bg-gradient-to-br from-purple-600 via-violet-600 to-fuchsia-600 rounded-full flex items-center justify-center text-white text-3xl font-bold shadow-lg shadow-purple-500/50">
+                <div className="w-24 h-24 bg-gradient-to-br from-blue-600 to-blue-700 rounded-full flex items-center justify-center text-white text-3xl font-bold shadow-md shadow-blue-500/30">
                   {user.avatar ? (
                     <img src={user.avatar} alt={user.name} className="w-full h-full rounded-full object-cover" />
                   ) : (
@@ -49,10 +49,10 @@ export const Profile = () => {
                   )}
                 </div>
                 <div>
-                  <h2 className="text-2xl font-bold text-white">{user.name}</h2>
-                  <p className="text-slate-400 mt-1">{user.role || 'HR Manager'}</p>
+                  <h2 className="text-2xl font-bold text-slate-800">{user.name}</h2>
+                  <p className="text-gray-600 mt-1">{user.role || 'HR Manager'}</p>
                 </div>
-                <Button className="w-full bg-slate-700 hover:bg-slate-600 text-white border-slate-600">
+                <Button className="w-full">
                   <Edit className="w-4 h-4 mr-2" />
                   Edit Profile
                 </Button>
@@ -68,62 +68,63 @@ export const Profile = () => {
           transition={{ delay: 0.2 }}
           className="lg:col-span-2"
         >
-          <Card className="bg-slate-800/50 border-slate-700">
+          <Card>
             <CardHeader>
-              <CardTitle className="text-white">Account Information</CardTitle>
+              <CardTitle className="text-slate-800">Account Information</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="flex items-center space-x-4 p-4 bg-slate-700/50 rounded-lg border border-slate-600">
-                <div className="p-3 bg-slate-600 rounded-lg">
-                  <User className="w-5 h-5 text-slate-300" />
+              <div className="flex items-center space-x-4 p-4 bg-gray-50 rounded-lg border border-gray-200">
+                <div className="p-3 bg-gray-100 rounded-lg">
+                  <User className="w-5 h-5 text-gray-700" />
                 </div>
                 <div className="flex-1">
-                  <p className="text-sm text-slate-400">Full Name</p>
-                  <p className="text-white font-medium">{user.name}</p>
+                  <p className="text-sm text-gray-600">Full Name</p>
+                  <p className="text-slate-800 font-semibold">{user.name}</p>
                 </div>
               </div>
 
-              <div className="flex items-center space-x-4 p-4 bg-slate-700/50 rounded-lg border border-slate-600">
-                <div className="p-3 bg-slate-600 rounded-lg">
-                  <Mail className="w-5 h-5 text-slate-300" />
+              <div className="flex items-center space-x-4 p-4 bg-gray-50 rounded-lg border border-gray-200">
+                <div className="p-3 bg-gray-100 rounded-lg">
+                  <Mail className="w-5 h-5 text-gray-700" />
                 </div>
                 <div className="flex-1">
-                  <p className="text-sm text-slate-400">Email Address</p>
-                  <p className="text-white font-medium">{user.email}</p>
+                  <p className="text-sm text-gray-600">Email Address</p>
+                  <p className="text-gray-900 font-medium">{user.email}</p>
                 </div>
               </div>
 
-              <div className="flex items-center space-x-4 p-4 bg-slate-700/50 rounded-lg border border-slate-600">
-                <div className="p-3 bg-slate-600 rounded-lg">
-                  <Briefcase className="w-5 h-5 text-slate-300" />
+              <div className="flex items-center space-x-4 p-4 bg-gray-50 rounded-lg border border-gray-200">
+                <div className="p-3 bg-gray-100 rounded-lg">
+                  <Briefcase className="w-5 h-5 text-gray-700" />
                 </div>
                 <div className="flex-1">
-                  <p className="text-sm text-slate-400">Role</p>
-                  <p className="text-white font-medium">{user.role || 'HR Manager'}</p>
+                  <p className="text-sm text-gray-600">Role</p>
+                  <p className="text-gray-900 font-medium">{user.role || 'HR Manager'}</p>
                 </div>
               </div>
 
-              <div className="flex items-center space-x-4 p-4 bg-slate-700/50 rounded-lg border border-slate-600">
-                <div className="p-3 bg-slate-600 rounded-lg">
-                  <Settings className="w-5 h-5 text-slate-300" />
+              <div className="flex items-center space-x-4 p-4 bg-gray-50 rounded-lg border border-gray-200">
+                <div className="p-3 bg-gray-100 rounded-lg">
+                  <Settings className="w-5 h-5 text-gray-700" />
                 </div>
                 <div className="flex-1">
-                  <p className="text-sm text-slate-400">User ID</p>
-                  <p className="text-white font-medium font-mono text-sm">{user.id}</p>
+                  <p className="text-sm text-gray-600">User ID</p>
+                  <p className="text-gray-900 font-medium font-mono text-sm">{user.id}</p>
                 </div>
               </div>
             </CardContent>
           </Card>
 
           {/* Actions */}
-          <Card className="bg-slate-800/50 border-slate-700 mt-6">
+          <Card className="mt-6">
             <CardHeader>
-              <CardTitle className="text-white">Actions</CardTitle>
+              <CardTitle className="text-slate-800">Actions</CardTitle>
             </CardHeader>
             <CardContent>
               <Button
                 onClick={logout}
-                className="w-full bg-red-600/20 hover:bg-red-600/30 text-red-400 border border-red-600/50"
+                variant="outline"
+                className="w-full border-red-200 text-red-600 hover:bg-red-50"
               >
                 <LogOut className="w-4 h-4 mr-2" />
                 Sign Out

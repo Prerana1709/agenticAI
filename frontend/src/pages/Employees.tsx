@@ -113,12 +113,12 @@ const DEFAULT_EMPLOYEE_FORM: EmployeeFormState = {
 
 const InfoRow = ({ icon: Icon, label, value }: InfoRowProps) => (
   <div className="flex items-start gap-3">
-    <div className="rounded-md bg-slate-700/40 p-2">
-      <Icon className="w-4 h-4 text-purple-300" />
+    <div className="rounded-md bg-blue-50 p-2">
+      <Icon className="w-4 h-4 text-blue-600" />
     </div>
     <div>
-      <p className="text-xs uppercase tracking-wider text-slate-500">{label}</p>
-      <p className="text-sm text-slate-200">{value || 'Not available'}</p>
+      <p className="text-xs uppercase tracking-wider text-blue-600 font-semibold">{label}</p>
+      <p className="text-sm text-slate-800 font-medium">{value || 'Not available'}</p>
     </div>
   </div>
 );
@@ -430,11 +430,11 @@ export const Employees = () => {
 
   const riskBadgeClasses = attritionRisk
     ? attritionRisk.risk_level === 'high'
-      ? 'bg-red-500/10 text-red-300 border border-red-500/20'
+      ? 'bg-red-50 text-red-700 border border-red-200'
       : attritionRisk.risk_level === 'medium'
-        ? 'bg-amber-500/10 text-amber-300 border border-amber-500/20'
-        : 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/20'
-    : 'bg-slate-700/40 text-slate-300 border border-slate-600/60';
+        ? 'bg-amber-50 text-amber-700 border border-amber-200'
+        : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+    : 'bg-blue-50 text-blue-700 border border-blue-200';
 
   const timelineEvents = useMemo<TimelineEvent[]>(() => {
     if (!selectedEmployee) return [];
@@ -541,7 +541,7 @@ export const Employees = () => {
               title: 'Service tenure',
               value: calculateServiceDuration(selectedEmployee.DateOfJoining),
               description: 'Time since hire',
-              accent: 'from-purple-500/20 to-fuchsia-500/20',
+              accent: 'from-blue-500/20 to-blue-600/20',
               icon: Clock,
             },
             {
@@ -553,7 +553,7 @@ export const Employees = () => {
                     selectedEmployee.ExperienceSummary ||
                     'Experience not recorded',
               description: 'Overall professional tenure',
-              accent: 'from-indigo-500/20 to-blue-500/20',
+              accent: 'from-blue-500/20 to-blue-600/20',
               icon: Briefcase,
             },
             {
@@ -575,7 +575,7 @@ export const Employees = () => {
                     ? 'No onboarding data'
                     : 'Planning...',
               description: 'Tasks completed from onboarding plan',
-              accent: 'from-blue-500/20 to-cyan-500/20',
+              accent: 'from-blue-500/20 to-blue-600/20',
               icon: ClipboardCheck,
             },
             {
@@ -636,7 +636,7 @@ export const Employees = () => {
   }, []);
 
   return (
-    <div className="p-6 space-y-6 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 min-h-screen relative overflow-hidden">
+    <div className="p-6 space-y-6 bg-gray-50 min-h-screen relative overflow-hidden">
       {/* Animated background */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-0 right-1/4 w-96 h-96 bg-purple-500/5 rounded-full blur-3xl animate-pulse"></div>
@@ -645,12 +645,12 @@ export const Employees = () => {
       {isAddModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center px-4">
           <div
-            className="absolute inset-0 bg-slate-950/70 backdrop-blur-sm"
+            className="absolute inset-0 bg-black/20 backdrop-blur-sm"
             onClick={() => {
               if (!createLoading) closeAddEmployeeModal();
             }}
           ></div>
-          <div className="relative w-full max-w-xl rounded-2xl border border-slate-700 bg-slate-900 p-6 shadow-2xl">
+          <div className="relative w-full max-w-xl rounded-xl border border-gray-200 bg-white p-6 shadow-xl">
             <div className="flex items-start justify-between mb-4">
               <div>
                 <h2 className="text-2xl font-semibold text-white">Add Employee</h2>
@@ -660,7 +660,7 @@ export const Employees = () => {
                 type="button"
                 onClick={closeAddEmployeeModal}
                 disabled={createLoading}
-                className="rounded-lg p-2 text-slate-400 hover:text-white hover:bg-slate-800/80 transition disabled:opacity-50 disabled:cursor-not-allowed"
+                className="rounded-lg p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -775,7 +775,7 @@ export const Employees = () => {
                     onChange={(e) =>
                       setFormData((prev) => ({ ...prev, employmentType: e.target.value }))
                     }
-                    className="flex h-10 w-full rounded-md border border-slate-700 bg-slate-800/50 px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 focus:ring-offset-slate-900"
+                    className="flex h-10 w-full rounded-md border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2 focus:ring-offset-white"
                   >
                     <option value="Full-time">Full-time</option>
                     <option value="Part-time">Part-time</option>
@@ -813,14 +813,15 @@ export const Employees = () => {
       <div className="relative z-10">
         <div className="flex justify-between items-center mb-6">
           <div>
-            <h1 className="text-4xl font-bold bg-gradient-to-r from-purple-400 via-violet-400 to-fuchsia-400 bg-clip-text text-transparent">
+            <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">
               Employees
             </h1>
             <p className="text-slate-400 mt-1">Manage your workforce</p>
           </div>
           <Button
             onClick={openAddEmployeeModal}
-            className="bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-700 hover:to-violet-700 text-white shadow-lg shadow-purple-500/50"
+            size="default"
+            className="px-4"
           >
             <Plus className="w-4 h-4 mr-2" />
             Add Employee
@@ -843,7 +844,7 @@ export const Employees = () => {
               setSearch(e.target.value);
               setPage(1);
             }}
-            className="pl-10 bg-slate-800/50 border-slate-700 text-white placeholder-slate-400 focus:border-purple-500"
+            className="pl-10"
           />
         </div>
 
@@ -880,28 +881,18 @@ export const Employees = () => {
                         handleSelectEmployee(employeeIdentifier);
                       }
                     }}
-                  className="hover:shadow-lg hover:shadow-purple-500/20 transition-all cursor-pointer border border-slate-700 bg-slate-800/50 backdrop-blur-xl hover:scale-105 focus:outline-none focus:ring-2 focus:ring-purple-500/60"
+                  className="hover:shadow-md transition-all cursor-pointer hover:scale-105 focus:outline-none focus:ring-2 focus:ring-gray-400"
                 >
                   <CardContent className="p-6">
                     <div className="flex flex-col items-center text-center space-y-3">
-                      <div className="w-16 h-16 bg-gradient-to-br from-purple-600 to-violet-600 rounded-full flex items-center justify-center text-white text-2xl font-bold shadow-lg">
+                      <div className="w-16 h-16 bg-gradient-to-br from-blue-600 to-blue-700 rounded-full flex items-center justify-center text-white text-2xl font-bold shadow-md shadow-blue-500/30">
                         {emp.Name?.charAt(0)?.toUpperCase() || 'E'}
                       </div>
                       <div>
-                        <button
-                          type="button"
-                          onClick={(event) => {
-                            event.preventDefault();
-                            event.stopPropagation();
-                              if (employeeIdentifier) {
-                                handleSelectEmployee(employeeIdentifier);
-                              }
-                          }}
-                          className="font-semibold text-lg text-white hover:text-purple-200 transition-colors focus:outline-none focus:ring-2 focus:ring-purple-500/40 rounded-md px-1 py-0.5"
-                        >
+                        <h3 className="font-semibold text-lg text-slate-800 mb-1">
                           {emp.Name || 'Unknown'}
-                        </button>
-                        <p className="text-sm text-slate-400">{emp.Position || 'N/A'}</p>
+                        </h3>
+                        <p className="text-sm text-slate-500">{emp.Position || 'N/A'}</p>
                       </div>
                       <Badge className="bg-purple-500/20 text-purple-300 border-purple-500/30">
                         {emp.Department || 'N/A'}
@@ -926,7 +917,7 @@ export const Employees = () => {
                   variant="outline"
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
                   disabled={page === 1}
-                  className="border-slate-700 text-slate-300 hover:bg-slate-700"
+                  className="border-gray-200 text-gray-700 hover:bg-gray-100"
                 >
                   Previous
                 </Button>
@@ -937,7 +928,7 @@ export const Employees = () => {
                   variant="outline"
                   onClick={() => setPage((p) => Math.min(employeesData.pagination.pages, p + 1))}
                   disabled={page >= employeesData.pagination.pages}
-                  className="border-slate-700 text-slate-300 hover:bg-slate-700"
+                  className="border-gray-200 text-gray-700 hover:bg-gray-100"
                 >
                   Next
                 </Button>
@@ -952,31 +943,31 @@ export const Employees = () => {
         {isPanelOpen && (
           <>
             <motion.div
-              className="fixed inset-0 z-40 bg-slate-950/70 backdrop-blur-sm"
+              className="fixed inset-0 z-40 bg-black/20 backdrop-blur-sm"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={closePanel}
             />
             <motion.div
-              className="fixed inset-y-0 right-0 z-50 w-full max-w-4xl bg-slate-900/95 text-white shadow-2xl border-l border-slate-700/70"
+              className="fixed inset-y-0 right-0 z-50 w-full max-w-4xl bg-gradient-to-br from-blue-50/50 via-white to-blue-50/30 text-slate-800 shadow-2xl border-l border-blue-100"
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', stiffness: 280, damping: 30 }}
             >
-              <div className="flex items-center justify-between border-b border-slate-800 px-6 py-4">
+              <div className="flex items-center justify-between border-b border-blue-200 bg-white/80 backdrop-blur-sm px-6 py-4">
                 <div>
-                  <p className="text-sm uppercase tracking-widest text-slate-500">
+                  <p className="text-sm uppercase tracking-widest text-blue-600 font-semibold">
                     Employee snapshot
                   </p>
-                  <h2 className="text-xl font-semibold text-white">
+                  <h2 className="text-xl font-bold text-slate-800">
                     {selectedEmployee?.Name || 'Loading employee'}
                   </h2>
                 </div>
                 <button
                   onClick={closePanel}
-                  className="rounded-md border border-slate-700 bg-slate-800/60 p-2 text-slate-300 hover:text-white hover:bg-slate-700 transition-colors"
+                  className="rounded-md border border-blue-200 bg-blue-50 p-2 text-blue-700 hover:text-blue-800 hover:bg-blue-100 transition-colors"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -984,14 +975,14 @@ export const Employees = () => {
 
               <div className="h-full overflow-y-auto px-6 py-6">
                 {isPanelLoading && (
-                  <div className="flex flex-col items-center justify-center py-16 text-slate-400 gap-4">
-                    <div className="h-12 w-12 animate-spin rounded-full border-2 border-slate-700 border-t-purple-500" />
+                  <div className="flex flex-col items-center justify-center py-16 text-blue-600 gap-4">
+                    <div className="h-12 w-12 animate-spin rounded-full border-2 border-blue-200 border-t-blue-600" />
                     <p>Loading employee record...</p>
                   </div>
                 )}
 
                 {!isPanelLoading && detailError && (
-                  <div className="rounded-lg border border-red-500/30 bg-red-500/10 p-6 text-red-200">
+                  <div className="rounded-lg border border-red-200 bg-red-50 p-6 text-red-700">
                     <h3 className="text-lg font-semibold mb-2">Unable to load employee</h3>
                     <p>{(detailError as Error).message}</p>
                   </div>
@@ -1000,27 +991,27 @@ export const Employees = () => {
                 {!isPanelLoading && !detailError && selectedEmployee && (
                   <div className="space-y-6 pb-10">
                     {/* Hero */}
-                    <div className="rounded-2xl border border-slate-700 bg-gradient-to-br from-slate-800/70 via-slate-900/80 to-slate-950/80 p-6 shadow-lg">
+                    <div className="rounded-2xl border border-blue-200 bg-gradient-to-br from-blue-600 to-blue-700 p-6 shadow-lg shadow-blue-500/25">
                       <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
                         <div className="flex items-start gap-4">
-                          <div className="h-16 w-16 rounded-2xl bg-gradient-to-br from-purple-600 to-violet-600 flex items-center justify-center text-2xl font-semibold shadow-lg shadow-purple-500/30">
+                          <div className="h-16 w-16 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-2xl font-semibold text-white shadow-md">
                             {selectedEmployee.Name?.charAt(0) || 'E'}
                           </div>
                           <div>
                             <div className="flex items-center gap-3 flex-wrap">
-                              <h3 className="text-2xl font-semibold text-white">
+                              <h3 className="text-2xl font-bold text-white">
                                 {selectedEmployee.Name}
                               </h3>
-                              <Badge className="bg-purple-500/20 text-purple-200 border border-purple-500/30">
+                              <Badge className="bg-white/20 text-white border border-white/30 backdrop-blur-sm">
                                 #{selectedEmployee.Employee_ID}
                               </Badge>
                             </div>
-                            <p className="text-slate-300 mt-1">
+                            <p className="text-blue-100 mt-1">
                               {selectedEmployee.Position || 'Role TBD'} ·{' '}
                               {selectedEmployee.Department || 'Department TBD'}
                             </p>
                             {selectedEmployee.Manager && (
-                              <p className="text-sm text-slate-400 mt-2">
+                              <p className="text-sm text-blue-200 mt-2">
                                 Reporting to {selectedEmployee.Manager}
                               </p>
                             )}
@@ -1038,11 +1029,11 @@ export const Employees = () => {
                                 ? 'Unavailable'
                                 : 'Evaluating'}
                           </div>
-                          <div className="text-slate-400">
+                          <div className="text-blue-100">
                             Joined {formatDate(selectedEmployee.DateOfJoining) || '—'} ·{' '}
                             {selectedEmployee.EmploymentType || 'Employment type pending'}
                           </div>
-                          <div className="text-slate-400">
+                          <div className="text-blue-100">
                             Experience:{' '}
                             {experienceYears !== undefined
                               ? `${experienceYears} year${experienceYears === 1 ? '' : 's'} total`
@@ -1051,16 +1042,16 @@ export const Employees = () => {
                                 : 'Not recorded'}
                           </div>
                           {onboardingRecord && (
-                            <div className="flex flex-col gap-1 text-slate-400">
+                            <div className="flex flex-col gap-1 text-blue-100">
                               <span className="flex items-center gap-2">
-                                <ClipboardCheck className="w-3.5 h-3.5 text-purple-300" />
+                                <ClipboardCheck className="w-3.5 h-3.5 text-blue-200" />
                                 Onboarding status:{' '}
-                                <span className="uppercase text-xs tracking-wider text-purple-200">
+                                <span className="uppercase text-xs tracking-wider text-white">
                                   {onboardingRecord.status || 'Active'}
                                 </span>
                               </span>
                               {taskProgress.total > 0 && (
-                                <span className="text-xs text-slate-500">
+                                <span className="text-xs text-blue-200">
                                   {taskProgress.completed}/{taskProgress.total} tasks completed (
                                   {taskProgress.completionPercentage}%)
                                 </span>
@@ -1077,14 +1068,14 @@ export const Employees = () => {
                         {trackingCards.map((item) => (
                           <div
                             key={item.title}
-                            className={`rounded-xl border border-slate-700 bg-gradient-to-br ${item.accent} p-4`}
+                            className={`rounded-xl border border-blue-100 bg-white p-4 shadow-sm hover:shadow-md transition-shadow`}
                           >
-                            <div className="flex items-center justify-between text-sm text-slate-300">
-                              <span>{item.title}</span>
-                              <item.icon className="w-4 h-4 text-purple-200" />
+                            <div className="flex items-center justify-between text-sm text-slate-600">
+                              <span className="font-medium">{item.title}</span>
+                              <item.icon className="w-4 h-4 text-blue-600" />
                             </div>
-                            <p className="mt-2 text-xl font-semibold text-white">{item.value}</p>
-                            <p className="text-xs text-slate-400 mt-1">{item.description}</p>
+                            <p className="mt-2 text-xl font-bold text-slate-800">{item.value}</p>
+                            <p className="text-xs text-slate-500 mt-1">{item.description}</p>
                           </div>
                         ))}
                       </div>
@@ -1092,11 +1083,11 @@ export const Employees = () => {
 
                     {/* Personal & Employment details */}
                     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-                      <Card className="border-slate-700 bg-slate-800/40">
+                      <Card className="border-blue-100 bg-white shadow-sm">
                         <CardHeader>
-                          <CardTitle className="text-lg text-white">Contact & identity</CardTitle>
+                          <CardTitle className="text-lg text-slate-800">Contact & identity</CardTitle>
                         </CardHeader>
-                        <CardContent className="grid grid-cols-1 gap-4 text-sm text-slate-300 sm:grid-cols-2">
+                        <CardContent className="grid grid-cols-1 gap-4 text-sm text-slate-700 sm:grid-cols-2">
                           <InfoRow icon={Mail} label="Email" value={selectedEmployee.Email} />
                           <InfoRow icon={Phone} label="Phone" value={selectedEmployee.Phone} />
                           <InfoRow
@@ -1112,11 +1103,11 @@ export const Employees = () => {
                         </CardContent>
                       </Card>
 
-                      <Card className="border-slate-700 bg-slate-800/40">
+                      <Card className="border-blue-100 bg-white shadow-sm">
                         <CardHeader>
-                          <CardTitle className="text-lg text-white">Employment overview</CardTitle>
+                          <CardTitle className="text-lg text-slate-800">Employment overview</CardTitle>
                         </CardHeader>
-                        <CardContent className="grid grid-cols-1 gap-4 text-sm text-slate-300 sm:grid-cols-2">
+                        <CardContent className="grid grid-cols-1 gap-4 text-sm text-slate-700 sm:grid-cols-2">
                           <InfoRow
                             icon={Briefcase}
                             label="Role"
@@ -1143,16 +1134,16 @@ export const Employees = () => {
 
                     {/* Compensation & Performance */}
                     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-                      <Card className="border-slate-700 bg-slate-800/40">
+                      <Card className="border-blue-100 bg-white shadow-sm">
                         <CardHeader>
-                          <CardTitle className="text-lg text-white">
+                          <CardTitle className="text-lg text-slate-800">
                             Compensation & benefits
                           </CardTitle>
                         </CardHeader>
-                        <CardContent className="space-y-4 text-sm text-slate-300">
-                          <div className="flex items-center justify-between rounded-lg border border-slate-700/70 bg-slate-900/40 px-4 py-3">
-                            <span>Annual salary</span>
-                            <span className="font-medium text-emerald-300">
+                        <CardContent className="space-y-4 text-sm text-slate-700">
+                          <div className="flex items-center justify-between rounded-lg border border-blue-200 bg-blue-50 px-4 py-3">
+                            <span className="font-medium">Annual salary</span>
+                            <span className="font-bold text-emerald-600">
                               {formatCurrency(selectedEmployee.Salary)}
                             </span>
                           </div>
@@ -1173,37 +1164,37 @@ export const Employees = () => {
                         </CardContent>
                       </Card>
 
-                      <Card className="border-slate-700 bg-slate-800/40">
+                      <Card className="border-blue-100 bg-white shadow-sm">
                         <CardHeader>
-                          <CardTitle className="text-lg text-white">
+                          <CardTitle className="text-lg text-slate-800">
                             Performance & risk insights
                           </CardTitle>
                         </CardHeader>
-                        <CardContent className="space-y-4 text-sm text-slate-300">
+                        <CardContent className="space-y-4 text-sm text-slate-700">
                           {/* Performance Score - Prominent Display */}
-                          <div className="rounded-lg border border-slate-600/50 bg-gradient-to-br from-slate-800/60 to-slate-900/60 p-4">
+                          <div className="rounded-lg border border-blue-200 bg-blue-50 p-4">
                             <div className="flex items-center justify-between">
                               <div className="flex items-center gap-3">
-                                <div className="rounded-lg bg-emerald-500/20 p-2">
-                                  <Activity className="w-5 h-5 text-emerald-400" />
+                                <div className="rounded-lg bg-emerald-100 p-2">
+                                  <Activity className="w-5 h-5 text-emerald-600" />
                                 </div>
                                 <div>
-                                  <p className="text-xs uppercase tracking-wider text-slate-400">
+                                  <p className="text-xs uppercase tracking-wider text-blue-600 font-semibold">
                                     Performance Score (ARIMA Model)
                                   </p>
                                   {performanceData?.data?.current_performance_score !== undefined ? (
                                     <div className="flex items-baseline gap-2">
-                                      <span className="text-2xl font-bold text-white">
+                                      <span className="text-2xl font-bold text-slate-800">
                                         {performanceData.data.current_performance_score.toFixed(1)}
                                       </span>
-                                      <span className="text-sm text-slate-400">/ 100</span>
+                                      <span className="text-sm text-slate-500">/ 100</span>
                                       <Badge
                                         className={`ml-2 ${
                                           performanceData.data.current_performance_score >= 80
-                                            ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
+                                            ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                                             : performanceData.data.current_performance_score >= 60
-                                              ? 'bg-amber-500/20 text-amber-300 border-amber-500/30'
-                                              : 'bg-red-500/20 text-red-300 border-red-500/30'
+                                              ? 'bg-amber-50 text-amber-700 border-amber-200'
+                                              : 'bg-red-50 text-red-700 border-red-200'
                                         }`}
                                       >
                                         {performanceData.data.trend === 'increasing'
@@ -1215,13 +1206,13 @@ export const Employees = () => {
                                     </div>
                                   ) : performanceLoading ? (
                                     <div className="flex items-center gap-2">
-                                      <div className="h-4 w-4 animate-spin rounded-full border-2 border-slate-600 border-t-emerald-400" />
-                                      <span className="text-slate-400">Calculating...</span>
+                                      <div className="h-4 w-4 animate-spin rounded-full border-2 border-blue-200 border-t-blue-600" />
+                                      <span className="text-slate-500">Calculating...</span>
                                     </div>
                                   ) : performanceError ? (
-                                    <span className="text-amber-400">Model unavailable</span>
+                                    <span className="text-amber-600">Model unavailable</span>
                                   ) : (
-                                    <span className="text-slate-400">No prediction available</span>
+                                    <span className="text-slate-500">No prediction available</span>
                                   )}
                                 </div>
                               </div>
@@ -1229,48 +1220,48 @@ export const Employees = () => {
                           </div>
 
                           {/* Attrition Risk - Prominent Display */}
-                          <div className="rounded-lg border border-slate-600/50 bg-gradient-to-br from-slate-800/60 to-slate-900/60 p-4">
+                          <div className="rounded-lg border border-blue-200 bg-blue-50 p-4">
                             <div className="flex items-center justify-between">
                               <div className="flex items-center gap-3">
                                 <div
                                   className={`rounded-lg p-2 ${
                                     attritionRisk
                                       ? attritionRisk.risk_level === 'high'
-                                        ? 'bg-red-500/20'
+                                        ? 'bg-red-100'
                                         : attritionRisk.risk_level === 'medium'
-                                          ? 'bg-amber-500/20'
-                                          : 'bg-emerald-500/20'
-                                      : 'bg-slate-700/40'
+                                          ? 'bg-amber-100'
+                                          : 'bg-emerald-100'
+                                      : 'bg-blue-100'
                                   }`}
                                 >
                                   <ShieldCheck
                                     className={`w-5 h-5 ${
                                       attritionRisk
                                         ? attritionRisk.risk_level === 'high'
-                                          ? 'text-red-400'
+                                          ? 'text-red-600'
                                           : attritionRisk.risk_level === 'medium'
-                                            ? 'text-amber-400'
-                                            : 'text-emerald-400'
-                                        : 'text-slate-400'
+                                            ? 'text-amber-600'
+                                            : 'text-emerald-600'
+                                        : 'text-blue-600'
                                     }`}
                                   />
                                 </div>
                                 <div>
-                                  <p className="text-xs uppercase tracking-wider text-slate-400">
+                                  <p className="text-xs uppercase tracking-wider text-blue-600 font-semibold">
                                     Attrition Risk
                                   </p>
                                   {attritionRisk ? (
                                     <div className="flex items-baseline gap-2">
-                                      <span className="text-2xl font-bold text-white">
+                                      <span className="text-2xl font-bold text-slate-800">
                                         {(attritionRisk.probability * 100).toFixed(1)}%
                                       </span>
                                       <Badge
                                         className={`ml-2 ${
                                           attritionRisk.risk_level === 'high'
-                                            ? 'bg-red-500/20 text-red-300 border-red-500/30'
+                                            ? 'bg-red-50 text-red-700 border-red-200'
                                             : attritionRisk.risk_level === 'medium'
-                                              ? 'bg-amber-500/20 text-amber-300 border-amber-500/30'
-                                              : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
+                                              ? 'bg-amber-50 text-amber-700 border-amber-200'
+                                              : 'bg-emerald-50 text-emerald-700 border-emerald-200'
                                         }`}
                                       >
                                         {attritionRisk.risk_level.toUpperCase()} RISK
@@ -1278,22 +1269,22 @@ export const Employees = () => {
                                     </div>
                                   ) : attritionLoading ? (
                                     <div className="flex items-center gap-2">
-                                      <div className="h-4 w-4 animate-spin rounded-full border-2 border-slate-600 border-t-red-400" />
-                                      <span className="text-slate-400">Scoring...</span>
+                                      <div className="h-4 w-4 animate-spin rounded-full border-2 border-blue-200 border-t-red-600" />
+                                      <span className="text-slate-500">Scoring...</span>
                                     </div>
                                   ) : attritionError ? (
-                                    <span className="text-amber-400">
+                                    <span className="text-amber-600">
                                       Model unavailable for this employee
                                     </span>
                                   ) : (
-                                    <span className="text-slate-400">No data available</span>
+                                    <span className="text-slate-500">No data available</span>
                                   )}
                                 </div>
                               </div>
                             </div>
                           </div>
 
-                          <div className="border-t border-slate-700 pt-4">
+                          <div className="border-t border-blue-200 pt-4">
                             <InfoRow
                               icon={TrendingUp}
                               label="Last performance review"
@@ -1315,12 +1306,12 @@ export const Employees = () => {
                     </div>
 
                     {/* Onboarding & Tasks */}
-                    <Card className="border-slate-700 bg-slate-800/40">
+                    <Card className="border-blue-100 bg-white shadow-sm">
                       <CardHeader>
-                        <CardTitle className="text-lg text-white flex flex-col gap-1 md:flex-row md:items-center md:justify-between">
+                        <CardTitle className="text-lg text-slate-800 flex flex-col gap-1 md:flex-row md:items-center md:justify-between">
                           <span>Onboarding & task tracking</span>
                           {onboardingRecord?.start_date && (
-                            <span className="text-xs uppercase tracking-wider text-slate-500">
+                            <span className="text-xs uppercase tracking-wider text-blue-600 font-semibold">
                               Start date: {formatDate(onboardingRecord.start_date) || '—'}
                             </span>
                           )}
@@ -1328,19 +1319,19 @@ export const Employees = () => {
                       </CardHeader>
                       <CardContent className="space-y-4">
                         {onboardingLoading ? (
-                          <div className="flex flex-col items-center justify-center gap-3 py-6 text-slate-400">
-                            <div className="h-8 w-8 animate-spin rounded-full border-2 border-slate-700 border-t-purple-500" />
+                          <div className="flex flex-col items-center justify-center gap-3 py-6 text-blue-600">
+                            <div className="h-8 w-8 animate-spin rounded-full border-2 border-blue-200 border-t-blue-600" />
                             <p className="text-sm">Fetching onboarding plan…</p>
                           </div>
                         ) : onboardingError ? (
-                          <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-4 text-amber-200">
+                          <div className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-amber-700">
                             Unable to load onboarding data for this employee.{' '}
                             {onboardingError instanceof Error
                               ? onboardingError.message
                               : String(onboardingError)}
                           </div>
                         ) : taskProgress.total === 0 ? (
-                          <div className="rounded-lg border border-slate-700/70 bg-slate-900/40 p-4 text-sm text-slate-300">
+                          <div className="rounded-lg border border-blue-200 bg-blue-50 p-4 text-sm text-slate-700">
                             No onboarding plan is recorded for this employee yet. Create one from the
                             onboarding agent when the employee is newly hired to start tracking tasks,
                             documents, and buddy assignments.
@@ -1352,9 +1343,9 @@ export const Employees = () => {
                                 <span>Completion</span>
                                 <span>{taskProgress.completionPercentage}%</span>
                               </div>
-                              <div className="mt-2 h-2 w-full rounded-full bg-slate-700/60">
+                              <div className="mt-2 h-2 w-full rounded-full bg-blue-200">
                                 <div
-                                  className="h-2 rounded-full bg-gradient-to-r from-purple-500 to-violet-500 transition-all"
+                                  className="h-2 rounded-full bg-gradient-to-r from-blue-600 to-blue-700 transition-all"
                                   style={{
                                     width: `${Math.min(taskProgress.completionPercentage, 100)}%`,
                                   }}
@@ -1376,32 +1367,32 @@ export const Employees = () => {
                                         : 'Pending';
                                 const statusClasses =
                                   normalizedStatus === 'completed'
-                                    ? 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-200'
+                                    ? 'bg-emerald-50 border border-emerald-200 text-emerald-700'
                                     : normalizedStatus === 'in-progress' ||
                                         normalizedStatus === 'ongoing'
-                                      ? 'bg-blue-500/10 border border-blue-500/30 text-blue-200'
+                                      ? 'bg-blue-50 border border-blue-200 text-blue-700'
                                       : normalizedStatus === 'blocked'
-                                        ? 'bg-red-500/10 border border-red-500/30 text-red-200'
-                                        : 'bg-slate-800/60 border border-slate-700 text-slate-300';
+                                        ? 'bg-red-50 border border-red-200 text-red-700'
+                                        : 'bg-slate-100 border border-slate-300 text-slate-600';
 
                                 return (
                                   <div
                                     key={`${task.task || task.description || 'task'}-${idx}`}
-                                    className="flex flex-col gap-3 rounded-xl border border-slate-700/70 bg-slate-900/50 px-4 py-3 sm:flex-row sm:items-start sm:justify-between"
+                                    className="flex flex-col gap-3 rounded-xl border border-blue-200 bg-white px-4 py-3 sm:flex-row sm:items-start sm:justify-between hover:shadow-sm transition-shadow"
                                   >
                                     <div className="space-y-1">
-                                      <p className="text-sm font-medium text-white">
+                                      <p className="text-sm font-semibold text-slate-800">
                                         {task.task || task.description || 'Onboarding task'}
                                       </p>
                                       {task.description && (
-                                        <p className="text-xs text-slate-400">{task.description}</p>
+                                        <p className="text-xs text-slate-500">{task.description}</p>
                                       )}
-                                      <div className="flex flex-wrap items-center gap-3 text-[11px] uppercase tracking-wider text-slate-500">
+                                      <div className="flex flex-wrap items-center gap-3 text-[11px] uppercase tracking-wider text-blue-600 font-semibold">
                                         {task.owner && <span>Owner: {task.owner}</span>}
                                         {task.category && <span>Category: {task.category}</span>}
                                       </div>
                                     </div>
-                                    <div className="flex flex-col items-start gap-2 text-xs text-slate-400 sm:items-end">
+                                    <div className="flex flex-col items-start gap-2 text-xs text-slate-600 sm:items-end">
                                       <span>
                                         Due:{' '}
                                         {task.due_date
@@ -1431,9 +1422,9 @@ export const Employees = () => {
                     </Card>
 
                     {/* Employment History */}
-                    <Card className="border-slate-700 bg-slate-800/40">
+                    <Card className="border-blue-100 bg-white shadow-sm">
                       <CardHeader>
-                        <CardTitle className="text-lg text-white">Employment history & moves</CardTitle>
+                        <CardTitle className="text-lg text-slate-800">Employment history & moves</CardTitle>
                       </CardHeader>
                       <CardContent className="space-y-4">
                         {hasEmploymentHistory ? (
@@ -1490,30 +1481,30 @@ export const Employees = () => {
                             return (
                               <div
                                 key={`history-${idx}`}
-                                className="flex flex-col gap-3 rounded-xl border border-slate-700/70 bg-slate-900/40 p-4 md:flex-row md:items-start md:gap-4"
+                                className="flex flex-col gap-3 rounded-xl border border-blue-200 bg-blue-50/50 p-4 md:flex-row md:items-start md:gap-4 hover:shadow-sm transition-shadow"
                               >
-                                <div className="flex items-center gap-3 text-slate-300 md:w-1/3">
-                                  <div className="rounded-xl bg-slate-800/80 p-3">
-                                    <Briefcase className="w-4 h-4 text-purple-200" />
+                                <div className="flex items-center gap-3 text-slate-700 md:w-1/3">
+                                  <div className="rounded-xl bg-blue-100 p-3">
+                                    <Briefcase className="w-4 h-4 text-blue-600" />
                                   </div>
                                   <div>
-                                    <p className="text-sm font-semibold text-white">
+                                    <p className="text-sm font-semibold text-slate-800">
                                       {role || 'Role information'}
                                     </p>
-                                    <p className="text-xs text-slate-400">
+                                    <p className="text-xs text-slate-600">
                                       {department || selectedEmployee.Department || 'Department'}
                                     </p>
                                   </div>
                                 </div>
-                                <div className="flex-1 space-y-2 text-sm text-slate-300">
-                                  <p className="text-xs text-slate-500">
+                                <div className="flex-1 space-y-2 text-sm text-slate-700">
+                                  <p className="text-xs text-blue-600 font-semibold">
                                     {formatDateRange(start, end)} • {calculateDurationBetween(start, end)}
                                   </p>
                                   {responsibilitiesText && (
-                                    <p className="text-sm text-slate-300">{responsibilitiesText}</p>
+                                    <p className="text-sm text-slate-700">{responsibilitiesText}</p>
                                   )}
                                   {achievementsList && achievementsList.length > 0 && (
-                                    <ul className="list-disc space-y-1 pl-4 text-xs text-slate-400">
+                                    <ul className="list-disc space-y-1 pl-4 text-xs text-slate-600">
                                       {achievementsList.slice(0, 4).map((item, achievementIdx) => (
                                         <li key={`achievement-${idx}-${achievementIdx}`}>
                                           {String(item)}
@@ -1526,7 +1517,7 @@ export const Employees = () => {
                             );
                           })
                         ) : (
-                          <p className="text-sm text-slate-400">
+                          <p className="text-sm text-slate-600">
                             No historical records were found for this employee. Use the onboarding or
                             database manager agents to enrich employment history.
                           </p>
@@ -1536,23 +1527,23 @@ export const Employees = () => {
 
                     {/* Skills & Projects */}
                     {(skills && skills.length > 0) || selectedEmployee?.Projects ? (
-                      <Card className="border-slate-700 bg-slate-800/40">
+                      <Card className="border-blue-100 bg-white shadow-sm">
                         <CardHeader>
-                          <CardTitle className="text-lg text-white">
+                          <CardTitle className="text-lg text-slate-800">
                             Skills & current assignments
                           </CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-4">
                           {skills && skills.length > 0 && (
                             <div>
-                              <p className="text-xs uppercase tracking-wider text-slate-500">
+                              <p className="text-xs uppercase tracking-wider text-blue-600 font-semibold">
                                 Core skills
                               </p>
                               <div className="mt-2 flex flex-wrap gap-2">
                                 {skills.map((skill: string) => (
                                   <span
                                     key={skill}
-                                    className="rounded-full border border-purple-500/30 bg-purple-500/10 px-3 py-1 text-xs text-purple-200"
+                                    className="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs text-blue-700 font-medium"
                                   >
                                     {skill}
                                   </span>
@@ -1563,22 +1554,22 @@ export const Employees = () => {
 
                           {selectedEmployee?.Projects && selectedEmployee.Projects.length > 0 && (
                             <div className="space-y-3">
-                              <p className="text-xs uppercase tracking-wider text-slate-500">
+                              <p className="text-xs uppercase tracking-wider text-blue-600 font-semibold">
                                 Active projects
                               </p>
                               <div className="space-y-2">
                                 {selectedEmployee.Projects.map((project, idx) => (
                                   <div
                                     key={`${project.name}-${idx}`}
-                                    className="flex items-center justify-between rounded-lg border border-slate-700/60 bg-slate-900/40 px-4 py-3 text-sm text-slate-300"
+                                    className="flex items-center justify-between rounded-lg border border-blue-200 bg-blue-50/50 px-4 py-3 text-sm text-slate-700 hover:shadow-sm transition-shadow"
                                   >
                                     <div>
-                                      <p className="font-medium text-white">{project.name}</p>
-                                      <p className="text-xs text-slate-400">
+                                      <p className="font-semibold text-slate-800">{project.name}</p>
+                                      <p className="text-xs text-slate-600">
                                         Role: {project.role || 'Contributor'}
                                       </p>
                                     </div>
-                                    <span className="rounded-full border border-slate-700/60 bg-slate-800/60 px-3 py-1 text-xs text-slate-400">
+                                    <span className="rounded-full border border-blue-200 bg-white px-3 py-1 text-xs text-blue-700 font-medium">
                                       {project.status || 'In progress'}
                                     </span>
                                   </div>
@@ -1591,15 +1582,15 @@ export const Employees = () => {
                     ) : null}
 
                     {/* Timeline */}
-                    <Card className="border-slate-700 bg-slate-800/40">
+                    <Card className="border-blue-100 bg-white shadow-sm">
                       <CardHeader>
-                        <CardTitle className="text-lg text-white">
+                        <CardTitle className="text-lg text-slate-800">
                           Employee journey & tracking
                         </CardTitle>
                       </CardHeader>
                       <CardContent>
                         {timelineEvents.length === 0 ? (
-                          <p className="text-sm text-slate-400">
+                          <p className="text-sm text-slate-600">
                             Tracking data is not yet available for this employee.
                           </p>
                         ) : (
@@ -1607,10 +1598,10 @@ export const Employees = () => {
                             {timelineEvents.map((event, index) => {
                               const statusStyles =
                                 event.status === 'completed'
-                                  ? 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-200'
+                                  ? 'bg-emerald-50 border border-emerald-200 text-emerald-700'
                                   : event.status === 'current'
-                                    ? 'bg-purple-500/10 border border-purple-500/30 text-purple-200'
-                                    : 'bg-slate-800/80 border border-slate-700 text-slate-200';
+                                    ? 'bg-blue-50 border border-blue-200 text-blue-700'
+                                    : 'bg-slate-100 border border-slate-300 text-slate-600';
                               const statusLabel =
                                 event.status === 'completed'
                                   ? 'Completed'
@@ -1625,19 +1616,19 @@ export const Employees = () => {
                                       <event.icon className="w-4 h-4" />
                                     </div>
                                     {index !== timelineEvents.length - 1 && (
-                                      <div className="mt-2 h-full w-px bg-slate-700" />
+                                      <div className="mt-2 h-full w-px bg-blue-200" />
                                     )}
                                   </div>
                                   <div className="flex-1 space-y-1">
                                     <div className="flex flex-wrap items-center gap-2">
-                                      <span className="text-sm font-semibold text-white">
+                                      <span className="text-sm font-semibold text-slate-800">
                                         {event.title}
                                       </span>
-                                      <span className="rounded-full border border-slate-700/70 bg-slate-900/60 px-2 py-0.5 text-[10px] uppercase tracking-widest text-slate-400">
+                                      <span className="rounded-full border border-blue-200 bg-blue-50 px-2 py-0.5 text-[10px] uppercase tracking-widest text-blue-700 font-semibold">
                                         {statusLabel}
                                       </span>
                                     </div>
-                                    <p className="text-sm text-slate-300">{event.description}</p>
+                                    <p className="text-sm text-slate-700">{event.description}</p>
                                     <p className="text-xs text-slate-500">
                                       {event.date || 'Date to be confirmed'}
                                     </p>

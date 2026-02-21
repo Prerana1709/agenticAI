@@ -22,25 +22,25 @@ export const Sidebar = ({ onNavigate, onClose }: SidebarProps) => {
   const navItemClasses = useMemo(
     () =>
       ({
-        active: 'bg-gradient-to-r from-purple-600 via-violet-600 to-fuchsia-600 text-white border-transparent shadow-lg shadow-purple-500/30',
-        idle: 'bg-slate-800/60 text-slate-200 border-slate-700/60 hover:border-purple-500/50 hover:bg-slate-800/90 hover:text-white',
+        active: 'bg-gradient-to-r from-blue-600 to-blue-700 text-white border-transparent shadow-lg shadow-blue-500/25',
+        idle: 'bg-white text-slate-700 border-blue-100 hover:border-blue-300 hover:bg-blue-50/50',
       }),
     []
   );
 
   return (
-    <div className="w-72 h-full bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 border-r border-slate-800/80 flex flex-col shadow-2xl shadow-slate-950/40">
-      <div className="p-6 border-b border-slate-800/80">
+    <div className="w-72 h-full bg-white/95 backdrop-blur-sm border-r border-blue-100 flex flex-col shadow-lg shadow-blue-50/30">
+      <div className="p-6 border-b border-gray-200">
         <div className="flex items-start justify-between gap-3">
           <div className="space-y-1">
-            <h1 className="text-2xl font-semibold tracking-tight bg-gradient-to-r from-purple-300 via-violet-300 to-fuchsia-400 bg-clip-text text-transparent">
+            <h1 className="text-2xl font-bold tracking-tight bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">
               Next-Gen HR
             </h1>
-            <p className="text-xs font-medium uppercase tracking-[0.35em] text-slate-500">TalentFlow</p>
+            <p className="text-xs font-medium uppercase tracking-[0.35em] text-gray-600">TalentFlow</p>
           </div>
           <button
             onClick={onClose}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-700/70 bg-slate-800/70 text-slate-300 hover:border-purple-500/60 hover:bg-slate-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500/60"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-gray-200 bg-white text-gray-600 hover:border-gray-300 hover:bg-gray-50 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-400"
             aria-label="Close sidebar"
           >
             <X className="w-4 h-4" />
@@ -76,25 +76,25 @@ export const Sidebar = ({ onNavigate, onClose }: SidebarProps) => {
                 to={item.href}
                 className={({ isActive }) =>
                   [
-                    'group relative flex items-center justify-between gap-3 rounded-2xl border px-4 py-3 transition-all duration-200 backdrop-blur-sm',
+                    'group relative flex items-center justify-between gap-3 rounded-xl border px-4 py-3 transition-all duration-300',
                     isActive ? navItemClasses.active : navItemClasses.idle,
-                    'focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400/70',
+                    'focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-400',
                   ].join(' ')
                 }
                 onClick={onNavigate}
               >
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900/40 text-slate-200 transition-colors duration-200 group-hover:bg-white/15">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600 transition-colors duration-300 group-hover:bg-blue-100">
                     <item.icon className="w-5 h-5" />
                   </div>
                   <div className="flex flex-col">
                     <span className="text-sm font-semibold tracking-wide">{item.name}</span>
-                    <span className="text-xs text-slate-400 group-hover:text-slate-200 transition-colors duration-200">
+                    <span className="text-xs text-slate-500 group-hover:text-slate-700 transition-colors duration-300">
                       Explore {item.name.toLowerCase()}
                     </span>
                   </div>
                 </div>
-                <div className="h-2 w-2 rounded-full bg-slate-500/40 group-hover:bg-fuchsia-300 transition-colors duration-200" />
+                <div className="h-2 w-2 rounded-full bg-blue-200 group-hover:bg-blue-500 transition-colors duration-300" />
               </NavLink>
             </motion.div>
           ))}
@@ -104,12 +104,12 @@ export const Sidebar = ({ onNavigate, onClose }: SidebarProps) => {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2, duration: 0.4 }}
-          className="rounded-2xl border border-purple-500/30 bg-gradient-to-br from-purple-500/10 via-violet-500/10 to-transparent p-4"
+          className="rounded-xl border border-blue-100 bg-gradient-to-br from-blue-50 to-white p-4 shadow-sm"
         >
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-purple-400 mb-2">
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gray-600 mb-2">
             Productivity Tip
           </p>
-          <p className="text-sm text-slate-300/90 leading-relaxed">
+          <p className="text-sm text-gray-700 leading-relaxed">
             Customize your HR workflows and agent automations to unlock the full potential of Next-Gen HR.
           </p>
         </motion.div>

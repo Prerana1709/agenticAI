@@ -65,16 +65,16 @@ const MetricCard = ({ title, value, icon: Icon, color, trend, delay = 0 }: {
       animate="visible"
       transition={{ delay }}
     >
-      <Card className="relative overflow-hidden hover:shadow-lg hover:shadow-purple-500/20 transition-all duration-300 border border-slate-700 bg-slate-800/50 backdrop-blur-xl">
+      <Card className="relative overflow-hidden hover:shadow-md transition-all duration-300">
         <div className={`absolute top-0 right-0 w-32 h-32 ${color} opacity-10 rounded-bl-full`} />
         <CardContent className="p-6">
           <div className="flex items-start justify-between">
             <div className="flex-1">
-              <p className="text-sm font-medium text-slate-400 mb-1">{title}</p>
+              <p className="text-sm font-medium text-gray-600 mb-1">{title}</p>
               <div className="flex items-baseline gap-2">
-                <p className="text-3xl font-bold text-white">{value}</p>
+                <p className="text-3xl font-bold text-slate-800">{value}</p>
                 {trend && (
-                  <div className={`flex items-center gap-1 text-xs font-medium ${trend.value > 0 ? 'text-emerald-400' : 'text-red-400'}`}>
+                  <div className={`flex items-center gap-1 text-xs font-medium ${trend.value > 0 ? 'text-green-600' : 'text-red-600'}`}>
                     {trend.value > 0 ? (
                       <ArrowUpRight className="w-3 h-3" />
                     ) : (
@@ -85,10 +85,10 @@ const MetricCard = ({ title, value, icon: Icon, color, trend, delay = 0 }: {
                 )}
               </div>
               {trend && (
-                <p className="text-xs text-slate-400 mt-1">{trend.label}</p>
+                <p className="text-xs text-gray-600 mt-1">{trend.label}</p>
               )}
             </div>
-            <div className={`${color} p-4 rounded-xl shadow-lg`}>
+            <div className={`${color} p-4 rounded-xl shadow-sm`}>
               <Icon className="w-6 h-6 text-white" />
             </div>
           </div>
@@ -182,22 +182,17 @@ export const Dashboard = () => {
 
   if (isLoading) {
     return (
-      <div className="p-6 min-h-screen flex items-center justify-center bg-slate-900">
+      <div className="p-6 min-h-screen flex items-center justify-center bg-gray-50">
         <div className="text-center">
-          <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-purple-500"></div>
-          <p className="mt-4 text-slate-400">Loading dashboard...</p>
+          <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 border-t-transparent"></div>
+          <p className="mt-4 text-gray-600">Loading dashboard...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="p-6 space-y-6 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 min-h-screen relative overflow-hidden">
-      {/* Animated background */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-purple-500/5 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-violet-500/5 rounded-full blur-3xl animate-pulse delay-1000"></div>
-      </div>
+    <div className="p-6 space-y-6 bg-gradient-to-br from-blue-50/50 via-white to-blue-50/30 min-h-screen relative overflow-hidden">
 
       <div className="relative z-10">
         {/* Header */}
@@ -208,15 +203,15 @@ export const Dashboard = () => {
         >
           <div className="flex items-center justify-between mb-2">
             <div>
-              <h1 className="text-4xl font-bold bg-gradient-to-r from-purple-400 via-violet-400 to-fuchsia-400 bg-clip-text text-transparent">
+              <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">
                 Dashboard
               </h1>
-              <p className="text-slate-400 mt-1 flex items-center gap-2">
+              <p className="text-gray-600 mt-1 flex items-center gap-2">
                 <Activity className="w-4 h-4" />
                 Welcome to TalentFlow HR Management Platform
               </p>
             </div>
-            <div className="text-sm text-slate-400 bg-slate-800/50 px-4 py-2 rounded-lg border border-slate-700">
+            <div className="text-sm text-gray-600 bg-white px-4 py-2 rounded-lg border border-gray-200">
               {new Date().toLocaleDateString('en-US', { 
                 weekday: 'long', 
                 year: 'numeric', 
@@ -251,10 +246,10 @@ export const Dashboard = () => {
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.4, duration: 0.5 }}
         >
-          <Card className="border border-slate-700 bg-slate-800/50 backdrop-blur-xl hover:shadow-lg hover:shadow-purple-500/20 transition-shadow">
+          <Card className="hover:shadow-md transition-shadow">
             <CardHeader className="pb-3">
-              <CardTitle className="text-lg font-semibold text-white flex items-center gap-2">
-                <Users className="w-5 h-5 text-purple-400" />
+              <CardTitle className="text-lg font-semibold text-slate-800 flex items-center gap-2">
+                <Users className="w-5 h-5 text-gray-700" />
                 Department Distribution
               </CardTitle>
             </CardHeader>
@@ -278,19 +273,19 @@ export const Dashboard = () => {
                     </Pie>
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: '#1e293b',
-                        border: '1px solid #475569',
+                        backgroundColor: '#ffffff',
+                        border: '1px solid #e5e7eb',
                         borderRadius: '8px',
                         padding: '8px',
-                        color: '#f1f5f9',
+                        color: '#111827',
                       }}
                     />
                   </PieChart>
                 </ResponsiveContainer>
               ) : (
-                <div className="h-[300px] flex items-center justify-center text-slate-500">
+                <div className="h-[300px] flex items-center justify-center text-gray-500">
                   <div className="text-center">
-                    <Users className="w-12 h-12 mx-auto mb-2 opacity-50 text-slate-600" />
+                    <Users className="w-12 h-12 mx-auto mb-2 opacity-50 text-gray-400" />
                     <p>No department data available</p>
                   </div>
                 </div>
@@ -305,10 +300,10 @@ export const Dashboard = () => {
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.5, duration: 0.5 }}
         >
-          <Card className="border border-slate-700 bg-slate-800/50 backdrop-blur-xl hover:shadow-lg hover:shadow-purple-500/20 transition-shadow">
+          <Card className="hover:shadow-md transition-shadow">
             <CardHeader className="pb-3">
-              <CardTitle className="text-lg font-semibold text-white flex items-center gap-2">
-                <AlertTriangle className="w-5 h-5 text-amber-400" />
+              <CardTitle className="text-lg font-semibold text-slate-800 flex items-center gap-2">
+                <AlertTriangle className="w-5 h-5 text-amber-600" />
                 Attrition Risk Distribution
               </CardTitle>
             </CardHeader>
@@ -316,23 +311,23 @@ export const Dashboard = () => {
               {attritionChartData.length > 0 ? (
                 <ResponsiveContainer width="100%" height={300}>
                   <BarChart data={attritionChartData}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#475569" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
                     <XAxis 
                       dataKey="name" 
-                      tick={{ fill: '#cbd5e1', fontSize: 12 }}
-                      axisLine={{ stroke: '#64748b' }}
+                      tick={{ fill: '#6b7280', fontSize: 12 }}
+                      axisLine={{ stroke: '#d1d5db' }}
                     />
                     <YAxis 
-                      tick={{ fill: '#cbd5e1', fontSize: 12 }}
-                      axisLine={{ stroke: '#64748b' }}
+                      tick={{ fill: '#6b7280', fontSize: 12 }}
+                      axisLine={{ stroke: '#d1d5db' }}
                     />
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: '#1e293b',
-                        border: '1px solid #475569',
+                        backgroundColor: '#ffffff',
+                        border: '1px solid #e5e7eb',
                         borderRadius: '8px',
                         padding: '8px',
-                        color: '#f1f5f9',
+                        color: '#111827',
                       }}
                     />
                     <Bar 
@@ -350,7 +345,7 @@ export const Dashboard = () => {
                   </BarChart>
                 </ResponsiveContainer>
               ) : (
-                <div className="h-[300px] flex items-center justify-center text-slate-400">
+                <div className="h-[300px] flex items-center justify-center text-gray-500">
                   <div className="text-center">
                     <AlertTriangle className="w-12 h-12 mx-auto mb-2 opacity-50" />
                     <p>No attrition risk data available</p>
@@ -368,36 +363,36 @@ export const Dashboard = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.6, duration: 0.5 }}
       >
-        <Card className="border border-slate-700 bg-slate-800/50 backdrop-blur-xl hover:shadow-lg hover:shadow-purple-500/20 transition-shadow">
+        <Card className="hover:shadow-md transition-shadow">
           <CardHeader className="pb-3">
-            <CardTitle className="text-lg font-semibold text-white flex items-center gap-2">
-              <TrendingUp className="w-5 h-5 text-emerald-400" />
+            <CardTitle className="text-lg font-semibold text-gray-900 flex items-center gap-2">
+              <TrendingUp className="w-5 h-5 text-green-600" />
               Performance Trend (Last 6 Months)
             </CardTitle>
           </CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={300}>
               <LineChart data={performanceData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#475569" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
                 <XAxis 
                   dataKey="month" 
-                  tick={{ fill: '#cbd5e1', fontSize: 12 }}
-                  axisLine={{ stroke: '#64748b' }}
+                  tick={{ fill: '#6b7280', fontSize: 12 }}
+                  axisLine={{ stroke: '#d1d5db' }}
                 />
                 <YAxis 
-                  tick={{ fill: '#cbd5e1', fontSize: 12 }}
-                  axisLine={{ stroke: '#64748b' }}
+                  tick={{ fill: '#6b7280', fontSize: 12 }}
+                  axisLine={{ stroke: '#d1d5db' }}
                 />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#1e293b',
-                    border: '1px solid #475569',
+                    backgroundColor: '#ffffff',
+                    border: '1px solid #e5e7eb',
                     borderRadius: '8px',
                     padding: '8px',
-                    color: '#f1f5f9',
+                    color: '#111827',
                   }}
                 />
-                <Legend wrapperStyle={{ color: '#cbd5e1' }} />
+                <Legend wrapperStyle={{ color: '#6b7280' }} />
                 <Line 
                   type="monotone" 
                   dataKey="performance" 
@@ -428,42 +423,42 @@ export const Dashboard = () => {
         transition={{ delay: 0.7, duration: 0.5 }}
         className="grid grid-cols-1 md:grid-cols-3 gap-6"
       >
-        <Card className="border border-slate-700 bg-gradient-to-br from-purple-500/10 to-violet-500/10 backdrop-blur-xl">
+        <Card className="bg-gradient-to-br from-blue-50/50 to-white border-blue-100">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-purple-400 mb-1">New Hires This Month</p>
-                <p className="text-2xl font-bold text-white">12</p>
+                <p className="text-sm font-medium text-gray-600 mb-1">New Hires This Month</p>
+                <p className="text-2xl font-bold text-slate-800">12</p>
               </div>
-              <div className="bg-gradient-to-br from-purple-500 to-violet-600 p-3 rounded-lg shadow-lg">
+              <div className="bg-gradient-to-br from-blue-600 to-blue-700 p-3 rounded-lg shadow-md shadow-blue-500/30">
                 <Users className="w-6 h-6 text-white" />
               </div>
             </div>
           </CardContent>
         </Card>
 
-        <Card className="border border-slate-700 bg-gradient-to-br from-emerald-500/10 to-teal-500/10 backdrop-blur-xl">
+        <Card className="bg-gradient-to-br from-blue-50/50 to-white border-blue-100">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-emerald-400 mb-1">Active Projects</p>
-                <p className="text-2xl font-bold text-white">8</p>
+                <p className="text-sm font-medium text-gray-600 mb-1">Active Projects</p>
+                <p className="text-2xl font-bold text-slate-800">8</p>
               </div>
-              <div className="bg-gradient-to-br from-emerald-500 to-teal-600 p-3 rounded-lg shadow-lg">
+              <div className="bg-gray-900 p-3 rounded-lg shadow-sm">
                 <Activity className="w-6 h-6 text-white" />
               </div>
             </div>
           </CardContent>
         </Card>
 
-        <Card className="border border-slate-700 bg-gradient-to-br from-fuchsia-500/10 to-pink-500/10 backdrop-blur-xl">
+        <Card className="bg-gradient-to-br from-blue-50/50 to-white border-blue-100">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-fuchsia-400 mb-1">Training Completed</p>
-                <p className="text-2xl font-bold text-white">45</p>
+                <p className="text-sm font-medium text-gray-600 mb-1">Training Completed</p>
+                <p className="text-2xl font-bold text-slate-800">45</p>
               </div>
-              <div className="bg-gradient-to-br from-fuchsia-500 to-pink-600 p-3 rounded-lg shadow-lg">
+              <div className="bg-gray-900 p-3 rounded-lg shadow-sm">
                 <TrendingUp className="w-6 h-6 text-white" />
               </div>
             </div>

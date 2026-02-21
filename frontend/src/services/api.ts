@@ -16,6 +16,25 @@ export const api = axios.create({
   },
 });
 
+// Helper function to extract error messages from API errors
+export const getErrorMessage = (error: any): string => {
+  // Handle network errors
+  if (error?.isNetworkError || !error?.response) {
+    return error?.message || 'Network Error: Unable to connect to the server. Please ensure the backend is running.';
+  }
+  
+  // Handle HTTP errors with response
+  if (error?.response?.data) {
+    return error.response.data.detail || 
+           error.response.data.message || 
+           error.response.data.error || 
+           `Error (${error.response.status}): ${error.response.statusText}`;
+  }
+  
+  // Fallback
+  return error?.message || 'An unknown error occurred';
+};
+
 // Interceptor for auth tokens
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('access_token');
@@ -29,6 +48,30 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   (response) => response,
   (error) => {
+    // Handle network errors (no response from server)
+    if (!error.response) {
+      const networkError = {
+        ...error,
+        isNetworkError: true,
+        message: error.code === 'ECONNREFUSED' 
+          ? 'Connection refused. Please ensure the backend server is running on ' + API_BASE_URL
+          : error.code === 'ETIMEDOUT' || error.message?.includes('timeout')
+          ? 'Request timed out. Please check your network connection.'
+          : error.message?.includes('Network Error') || error.message?.includes('ERR_NETWORK')
+          ? 'Network error. Please check if the backend server is running and accessible.'
+          : 'Unable to connect to the server. Please check if the backend is running on ' + API_BASE_URL,
+      };
+      console.error('Network Error:', {
+        url: error.config?.url,
+        method: error.config?.method,
+        code: error.code,
+        message: error.message,
+        baseURL: API_BASE_URL,
+      });
+      return Promise.reject(networkError);
+    }
+
+    // Handle HTTP errors (server responded with error status)
     console.error('API Error:', {
       url: error.config?.url,
       method: error.config?.method,
@@ -39,6 +82,20 @@ api.interceptors.response.use(
     return Promise.reject(error);
   }
 );
+
+// Health check service
+export const healthService = {
+  check: async () => {
+    try {
+      // Try to reach the health endpoint (without /api/v1 prefix)
+      const healthUrl = API_BASE_URL.replace('/api/v1', '') + '/health';
+      const response = await axios.get(healthUrl, { timeout: 3000 });
+      return { connected: true, data: response.data };
+    } catch (error) {
+      return { connected: false, error };
+    }
+  },
+};
 
 // Chatbot service
 export const chatbotService = {

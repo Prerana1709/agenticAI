@@ -12,10 +12,10 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     return (
       <button
         className={cn(
-          "inline-flex items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 disabled:pointer-events-none disabled:opacity-50",
-          variant === "default" && "bg-gradient-to-r from-purple-600 to-violet-600 text-white hover:from-purple-700 hover:to-violet-700 shadow-lg shadow-purple-500/50",
-          variant === "outline" && "border border-slate-700 bg-slate-800/50 text-slate-300 hover:bg-slate-700 hover:text-white",
-          variant === "ghost" && "text-slate-300 hover:bg-slate-700 hover:text-white",
+          "inline-flex items-center justify-center rounded-lg font-semibold transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 disabled:pointer-events-none disabled:opacity-50",
+          variant === "default" && "bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white border-0 shadow-lg shadow-blue-500/25 hover:shadow-xl hover:shadow-blue-500/30",
+          variant === "outline" && "border-2 border-blue-200 bg-white text-blue-700 hover:bg-blue-50 hover:border-blue-300",
+          variant === "ghost" && "text-blue-600 hover:text-blue-700 hover:bg-blue-50",
           size === "default" && "h-10 px-4 py-2",
           size === "sm" && "h-9 px-3",
           size === "lg" && "h-11 px-8",

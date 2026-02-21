@@ -10,9 +10,9 @@ function Badge({ className, variant = "default", ...props }: BadgeProps) {
     <div
       className={cn(
         "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors",
-        variant === "default" && "border-transparent bg-primary-500 text-white",
-        variant === "secondary" && "border-transparent bg-secondary-500 text-white",
-        variant === "outline" && "text-slate-950",
+        variant === "default" && "border-transparent bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-sm shadow-blue-500/25",
+        variant === "secondary" && "border border-gray-200 bg-gray-100 text-gray-600",
+        variant === "outline" && "border-gray-200 text-gray-700 bg-white",
         className
       )}
       {...props}

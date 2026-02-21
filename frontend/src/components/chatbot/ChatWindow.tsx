@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Send } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { chatbotService } from '@/services/api';
+import { chatbotService, getErrorMessage } from '@/services/api';
 
 interface Message {
   id: string;
@@ -44,10 +44,11 @@ export const ChatWindow = () => {
       setMessages((prev) => [...prev, botMessage]);
     } catch (error: any) {
       console.error('Chatbot error:', error);
+      
       const errorMessage: Message = {
         id: (Date.now() + 1).toString(),
         role: 'bot',
-        content: error?.response?.data?.detail || '⚠️ Error: Could not process your request',
+        content: `⚠️ ${getErrorMessage(error)}`,
         timestamp: new Date(),
       };
       setMessages((prev) => [...prev, errorMessage]);
@@ -57,19 +58,19 @@ export const ChatWindow = () => {
   };
 
   return (
-    <div className="flex flex-col h-[600px] bg-slate-800 rounded-lg shadow-lg">
+    <div className="flex flex-col h-[600px] bg-white rounded-b-lg shadow-lg">
       {/* Header */}
-      <div className="bg-gradient-to-r from-purple-600 via-violet-600 to-fuchsia-600 text-white p-4 rounded-t-lg">
+      <div className="bg-gradient-to-r from-blue-600 to-blue-700 text-white p-4 rounded-t-lg shadow-md">
         <h2 className="text-lg font-semibold">TalentFlow AI Assistant</h2>
-        <p className="text-sm text-purple-100">Ask me anything about HR data</p>
+        <p className="text-sm text-blue-100">Ask me anything about HR data</p>
       </div>
 
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-slate-900/50">
+      <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-gray-50">
         {messages.length === 0 && (
-          <div className="text-center text-slate-400 mt-8">
-            <p className="mb-4 text-white">👋 Hi! I can help you with:</p>
-            <ul className="mt-4 space-y-2 text-sm text-left max-w-md mx-auto text-slate-300">
+          <div className="text-center text-gray-500 mt-8">
+            <p className="mb-4 text-slate-800 font-semibold">👋 Hi! I can help you with:</p>
+            <ul className="mt-4 space-y-2 text-sm text-left max-w-md mx-auto text-gray-600">
               <li>📊 Query employee data ("show all employees")</li>
               <li>💬 Answer general HR questions ("what is our leave policy?")</li>
               <li>📧 Send emails ("send email to...")</li>
@@ -86,14 +87,14 @@ export const ChatWindow = () => {
             className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
           >
             <div
-              className={`max-w-[70%] rounded-lg p-3 ${
+              className={`max-w-[70%] rounded-xl p-3 ${
                 msg.role === 'user'
-                  ? 'bg-gradient-to-r from-purple-600 to-violet-600 text-white'
-                  : 'bg-slate-700 text-slate-100 border border-slate-600'
+                  ? 'bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-md shadow-blue-500/25'
+                  : 'bg-white text-slate-800 border border-blue-100 shadow-sm'
               }`}
             >
               <p className="whitespace-pre-wrap break-words">{msg.content}</p>
-              <span className={`text-xs mt-1 block ${msg.role === 'user' ? 'text-purple-100' : 'text-slate-400'}`}>
+              <span className={`text-xs mt-1 block ${msg.role === 'user' ? 'text-gray-300' : 'text-gray-500'}`}>
                 {msg.timestamp.toLocaleTimeString()}
               </span>
             </div>
@@ -102,11 +103,11 @@ export const ChatWindow = () => {
 
         {isLoading && (
           <div className="flex justify-start">
-            <div className="bg-slate-700 rounded-lg p-3 border border-slate-600">
+            <div className="bg-white rounded-xl p-3 border border-gray-200 shadow-sm">
               <div className="flex space-x-2">
-                <div className="w-2 h-2 bg-purple-400 rounded-full animate-bounce"></div>
-                <div className="w-2 h-2 bg-purple-400 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
-                <div className="w-2 h-2 bg-purple-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+                <div className="w-2 h-2 bg-blue-600 rounded-full animate-bounce"></div>
+                <div className="w-2 h-2 bg-blue-600 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
+                <div className="w-2 h-2 bg-blue-600 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
               </div>
             </div>
           </div>
@@ -114,7 +115,7 @@ export const ChatWindow = () => {
       </div>
 
       {/* Input */}
-      <div className="p-4 border-t border-slate-700 bg-slate-800">
+      <div className="p-4 border-t border-gray-200 bg-white rounded-b-lg">
         <div className="flex space-x-2">
           <Input
             value={input}
